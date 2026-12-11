@@ -7,12 +7,13 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Auravon AI builds websites that convert and runs Meta ads that bring enquiries. Get a free growth plan on WhatsApp.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<!-- Meta Pixel: uncomment and replace YOUR_PIXEL_ID.
+<!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','YOUR_PIXEL_ID');fbq('track','PageView');
+fbq('init','1743409640794631');fbq('track','PageView');
 </script>
--->
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1743409640794631&ev=PageView&noscript=1" alt=""></noscript>
+
 <style>
 /* Layout: dark navy hero with floating product cards, then alternating light / white / dark bands, one WhatsApp CTA repeated. */
 :root{
@@ -1128,7 +1129,8 @@ body.lm-open{overflow:hidden}
       "Website: " + pick("site") + ". " +
       "Monthly ad budget: " + pick("budget") + ". " +
       "Start: " + pick("when") + ".";
-    if (window.fbq) fbq("track", "Lead");
+    // Only serious enquiries count as a Lead, so Meta learns to find buyers, not browsers
+    if (window.fbq) { if (pick("when") === "Just exploring") fbq("trackCustom", "ExploringEnquiry"); else fbq("track", "Lead", {content_name: pick("need"), content_category: pick("btype")}); }
     var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
     // ("noopener" in window.open always returns null, so detach the opener by hand instead)
     var w = window.open(url, "_blank");
